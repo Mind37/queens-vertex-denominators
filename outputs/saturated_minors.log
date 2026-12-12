@@ -1,0 +1,12 @@
+k=2: max saturated minor 1, max denominator 1, F_k=1
+ classes with minor > F_k: 0 []
+k=3: max saturated minor 2, max denominator 2, F_k=2
+ classes with minor > F_k: 0 []
+k=4: max saturated minor 3, max denominator 3, F_k=3
+ classes with minor > F_k: 0 []
+k=5: max saturated minor 5, max denominator 5, F_k=5
+ classes with minor > F_k: 0 []
+k=6: max saturated minor 8, max denominator 8, F_k=8
+ classes with minor > F_k: 0 []
+k=7: max saturated minor 13, max denominator 13, F_k=13
+ classes with minor > F_k: 0 []

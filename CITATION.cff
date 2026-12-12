@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Vertex denominators for nonattacking queens exceed the Fibonacci numbers from nine queens on: paper and code"
+authors:
+  - family-names: Parker
+    given-names: Bill
+    affiliation: Mind37
+type: software
+license: MIT
+repository-code: "https://github.com/Mind37/queens-vertex-denominators"
+version: "1.0.0"
+date-released: "2026-12-11"
+keywords:
+  - nonattacking queens
+  - inside-out polytope
+  - Ehrhart quasipolynomial
+  - vertex denominator
+  - Fibonacci numbers
+  - counterexample

@@ -1,0 +1,388 @@
+---
+title: "Vertex denominators for nonattacking queens exceed the Fibonacci numbers from nine queens on"
+author: '`Bill Parker\\[2pt]\small Mind37`{=latex}'
+date: "December 11, 2026"
+documentclass: article
+classoption: [11pt]
+geometry: margin=1in
+numbersections: true
+colorlinks: true
+linkcolor: blue
+urlcolor: blue
+header-includes: |
+  \usepackage{amsmath,amssymb,amsthm}
+  \usepackage{booktabs}
+  \usepackage{needspace}
+  \usepackage{tikz}
+  \newtheorem{theorem}{Theorem}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Remark}
+abstract: |
+  The number of ways to place $q$ nonattacking queens on an $n \times n$ board is a quasipolynomial in $n$, and
+  Chaiken, Hanusa and Zaslavsky showed that its denominator is governed by the vertices of an inside-out polytope.
+  They constructed vertices with denominator $F_q$, the Fibonacci number, and conjectured that no vertex has a larger
+  denominator (Conjecture 6.1 of their Part IV), and that the denominator of the inside-out polytope is
+  $\operatorname{lcm}(1, 2, \dots, F_q)$ (Conjecture 6.5). We give vertex configurations of $9$, $10$ and $11$
+  queens with denominators $37 > F_9 = 34$, $56 > F_{10} = 55$ and $109 > F_{11} = 89$. Each is the unique solution of
+  an integer linear system whose determinant is, up to sign, exactly the denominator, so the proof is a short computation that
+  can be checked by hand; the $9$- and $11$-queen cases are also checked in Lean. So Conjecture 6.1 fails for
+  $q = 9, 10, 11$ and Conjecture 6.5 for $q = 9$ and $11$. In the other direction we prove that every vertex
+  denominator is determined by connected flats of dimension $3$ or $4$, and an exhaustive computation over those
+  flats shows that the largest vertex denominator is exactly $F_q$ for every $q \le 8$. Nine is therefore the
+  smallest number of queens for which the Fibonacci bound fails. Kotěšovec's conjecture that the period of the
+  counting quasipolynomial is $\operatorname{lcm}(1, \dots, F_q)$ is not settled by these examples, since a period
+  can be smaller than the denominator.
+---
+
+# Introduction
+
+Let $a_q(n)$ be the number of ways to place $q$ mutually nonattacking queens on an $n \times n$ chessboard. In a
+series of papers [3, 4, 5, 6] Chaiken, Hanusa and Zaslavsky (CHZ) developed the theory of these counts through
+inside-out polytopes [2]: $a_q(n)$, times $q!$, counts the lattice points of the open dilate of the cube
+$[0,1]^{2q}$ by $n+1$ that avoid the hyperplanes on which two queens attack each other. Hence $a_q(n)$ is a
+quasipolynomial in $n$, and its period divides the *denominator* $D_q$ of the inside-out polytope, the least common
+multiple of the denominators of its vertices.
+
+Kotěšovec [7] computed $a_q(n)$ for small $q$ and conjectured that the period is $\operatorname{lcm}(1, 2, \dots,
+F_q)$, where $F_q$ is the Fibonacci number ($F_1 = F_2 = 1$, $F_{q+1} = F_q + F_{q-1}$). CHZ explained the
+appearance of the Fibonacci numbers: in Part IV [5] they constructed, for every $q$, a vertex configuration, the
+*discrete Fibonacci spiral*, whose denominator is $F_q$. They conjectured that this is the maximum.
+
+> **Conjecture 6.1 of [5].** The largest denominator that appears in any vertex configuration for $q$ queens is
+> $F_q$.
+
+> **Conjecture 6.5 of [5].** The denominator of the inside-out polytope for $q$ queens is exactly
+> $\operatorname{lcm}(1, 2, \dots, F_q)$.
+
+Conjecture 6.5 is their denominator analogue of Kotěšovec's period conjecture (Conjecture 6.4 of [5]). CHZ hoped
+their theory might yield a proof of it, and in Part V [6] they wrote that a proof of Kotěšovec's denominators
+"seems to call for a new theoretical leap forward". The present work began as an attempt at the upper bound in
+Conjecture 6.1.
+
+**Results.** The bound fails.
+
+\begin{theorem}\label{thm:main}
+For $q = 9$, $10$ and $11$ the inside-out polytope of $q$ queens has a vertex with denominator $37$, $56$ and
+$109$ respectively. These exceed $F_9 = 34$, $F_{10} = 55$ and $F_{11} = 89$.
+\end{theorem}
+
+\begin{corollary}\label{cor:conj}
+Conjecture 6.1 of [5] is false for $q = 9, 10, 11$. Conjecture 6.5 is false for $q = 9$ and $q = 11$. Moreover
+$37 \mid D_q$ for every $q \ge 9$ and $109 \mid D_q$ for every $q \ge 11$.
+\end{corollary}
+
+\begin{proof}
+The first statement is Theorem \ref{thm:main}. The primes $37$ and $109$ do not divide
+$\operatorname{lcm}(1, \dots, 34)$ and $\operatorname{lcm}(1, \dots, 89)$, but they divide $D_9$ and $D_{11}$.
+By [5, Proposition 2.2], $D_q \mid D_{q'}$ whenever $q < q'$.
+\end{proof}
+
+\begin{theorem}\label{thm:small}
+For every $q \le 8$ the largest denominator of a vertex of the inside-out polytope of $q$ queens is $F_q$.
+\end{theorem}
+
+Theorem \ref{thm:small} rests on a reduction (Lemma \ref{lem:twovalue}): every vertex denominator is attained at a
+point cut out from a connected flat of dimension $3$ or $4$ by at most four coordinates fixed at $0$ or $1$. An
+exhaustive computation over these flats, using the classification of flats from our earlier work on eight queens
+[8, 9], then gives the maximum. Together the two theorems show that nine is the smallest number of queens for which
+the Fibonacci bound fails.
+
+Theorem \ref{thm:main} does not decide Kotěšovec's conjecture. The period of $a_q(n)$ divides $D_q$ but may be a
+proper divisor, so the prime $37$ might cancel from the period of $a_9(n)$. We return to this in Section
+\ref{sec:open}.
+
+**Organisation.** Section 2 recalls the setting. Section 3 gives the three configurations and proves Theorem
+\ref{thm:main}. Section 4 proves the reduction and Theorem \ref{thm:small}. Section 5 describes how the
+configurations were found, and Section 6 lists open questions.
+
+# The setting
+
+Place queen $P_i$ at $z_i = (x_i, y_i) \in [0,1]^2$, $i = 0, \dots, q-1$, and write $z = (x_0, \dots, x_{q-1},
+y_0, \dots, y_{q-1}) \in [0,1]^{2q}$. Two queens attack each other along a column, a row, a diagonal or an
+antidiagonal, so the *attack arrangement* $\mathcal{A}_q$ consists of the hyperplanes
+$$
+x_i = x_j, \qquad y_i = y_j, \qquad x_i - y_i = x_j - y_j, \qquad x_i + y_i = x_j + y_j \qquad (i < j).
+$$
+We call these equations *column*, *row*, *diagonal* and *antidiagonal* relations between $P_i$ and $P_j$. The
+facets of the cube lie in the hyperplanes $x_i = 0$, $x_i = 1$, $y_i = 0$, $y_i = 1$, the *fixations*.
+
+A *vertex* of the inside-out polytope $([0,1]^{2q}, \mathcal{A}_q)$ is a point of $[0,1]^{2q}$ that is the only
+point of some intersection of hyperplanes of $\mathcal{A}_q$ and fixation hyperplanes [5, Section 2.1]. Its
+*denominator* is the least $N \ge 1$ such that $Nz$ is integral. Equivalently [5, Lemma 2.1], it is the least $N$
+for which the same relations, with fixations $x_i, y_i \in \{0, N\}$, have an integral solution: the *integral
+form* of the configuration on $[0, N]^2$. A *flat* of $\mathcal{A}_q$ is an intersection of its hyperplanes; every
+flat contains the translations $z_i \mapsto z_i + (s, t)$ of all queens together.
+
+# Three configurations {#sec:configs}
+
+Table \ref{tab:nine} and Figure \ref{fig:nine} give the $9$-queen configuration in integral form on $[0, 37]^2$.
+It satisfies the $15$ relations
+\begin{align*}
+&\text{column: } P_0P_3,\ P_4P_5,\ P_6P_7; \qquad
+\text{row: } P_0P_6,\ P_1P_4,\ P_2P_8,\ P_3P_5;\\
+&\text{diagonal: } P_0P_8,\ P_1P_5,\ P_2P_7,\ P_4P_6; \qquad
+\text{antidiagonal: } P_0P_5,\ P_1P_7,\ P_2P_3,\ P_6P_8,
+\end{align*}
+and the $3$ fixations $x_1 = 0$, $x_2 = N$, $y_3 = N$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l|rrrrrrrrr}
+queen & $P_0$ & $P_1$ & $P_2$ & $P_3$ & $P_4$ & $P_5$ & $P_6$ & $P_7$ & $P_8$ \\
+\hline
+$x$ & 24 & 0 & 37 & 24 & 14 & 14 & 18 & 18 & 21 \\
+$y$ & 27 & 23 & 24 & 37 & 23 & 37 & 27 & 5 & 24 \\
+\end{tabular}
+\caption{The 9-queen vertex configuration, integral form on $[0,37]^2$.}
+\label{tab:nine}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{figure_nine.tex}
+\caption{The 9-queen configuration of Table \ref{tab:nine} on $[0,37]^2$. Column relations are blue, row
+relations orange, diagonal relations green and antidiagonal relations violet.}
+\label{fig:nine}
+\end{figure}
+
+\begin{proposition}\label{prop:nine}
+The $15$ relations and the fixations $x_1 = 0$, $x_2 = 1$, $y_3 = 1$ have exactly one solution in
+$\mathbb{R}^{18}$, namely Table \ref{tab:nine} divided by $37$. It lies in $[0,1]^{18}$, its queens are on $9$
+distinct squares, and its denominator is $37$.
+\end{proposition}
+
+\begin{proof}
+Each relation can be read off Table \ref{tab:nine}: for example $P_0$ and $P_8$ lie on a diagonal because
+$24 - 27 = 21 - 24$, and $P_2$ and $P_3$ on an antidiagonal because $37 + 24 = 24 + 37$. Write the $18$ equations
+as $Mz = c$ with $M$ an integer $18 \times 18$ matrix and $c \in \{0, 1\}^{18}$. A direct computation gives
+$|\det M| = 37$, so the solution is unique, and by Cramer's rule $37 z$ is integral. The coordinate
+$x_0 = 24/37$ shows that no smaller multiplier works, since $37$ is prime. The remaining claims are visible in the
+table.
+\end{proof}
+
+The $10$- and $11$-queen configurations are given in Table \ref{tab:ten-eleven}. Their relations and fixations are
+\begin{align*}
+q = 10:\quad &\text{column } P_0P_1,\ P_5P_6,\ P_7P_8; \quad \text{row } P_1P_7,\ P_2P_5,\ P_3P_9,\ P_4P_6;\\
+&\text{diagonal } P_0P_4,\ P_1P_9,\ P_2P_6,\ P_3P_8,\ P_5P_7; \quad
+ \text{antidiagonal } P_0P_3,\ P_1P_6,\ P_2P_8,\ P_7P_9;\\
+&\text{fixations } x_2 = x_3 = 0,\ x_4 = N,\ y_0 = 0;\\[4pt]
+q = 11:\quad &\text{column } P_2P_3,\ P_4P_5,\ P_6P_7,\ P_8P_9; \quad \text{row } P_1P_8,\ P_2P_6,\ P_3P_9,\ P_4P_{10};\\
+&\text{diagonal } P_0P_5,\ P_1P_{10},\ P_2P_7,\ P_4P_9,\ P_6P_8;\\
+&\text{antidiagonal } P_0P_4,\ P_1P_7,\ P_2P_9,\ P_3P_5,\ P_8P_{10};\\
+&\text{fixations } x_0 = x_1 = 0,\ y_5 = N,\ y_7 = 0.
+\end{align*}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l|rrrrrrrrrrr}
+queen & $P_0$ & $P_1$ & $P_2$ & $P_3$ & $P_4$ & $P_5$ & $P_6$ & $P_7$ & $P_8$ & $P_9$ & $P_{10}$ \\
+\hline
+$x$ ($q = 10$, $N = 56$) & 19 & 19 & 0 & 0 & 56 & 8 & 8 & 5 & 5 & 12 & \\
+$y$ ($q = 10$, $N = 56$) & 0 & 26 & 29 & 19 & 37 & 29 & 37 & 26 & 24 & 19 & \\
+\hline
+$x$ ($q = 11$, $N = 109$) & 0 & 0 & 70 & 70 & 27 & 27 & 36 & 36 & 38 & 38 & 19 \\
+$y$ ($q = 11$, $N = 109$) & 82 & 36 & 34 & 66 & 55 & 109 & 34 & 0 & 36 & 66 & 55 \\
+\end{tabular}
+\caption{The 10-queen configuration on $[0,56]^2$ and the 11-queen configuration on $[0,109]^2$.}
+\label{tab:ten-eleven}
+\end{table}
+
+\begin{proposition}\label{prop:ten-eleven}
+For $q = 10$ ($16$ relations, $4$ fixations) and $q = 11$ ($18$ relations, $4$ fixations) the systems above have
+exactly one solution, Table \ref{tab:ten-eleven} divided by $56$, respectively $109$. Each lies in the unit cube,
+has its queens on distinct squares, and has denominator $56$, respectively $109$.
+\end{proposition}
+
+\begin{proof}
+As for Proposition \ref{prop:nine}. The determinants are $\pm 56$ and $\pm 109$. For $q = 10$ the coordinate
+$y_2 = 29/56$ shows that the denominator is $56$; for $q = 11$, $x_2 = 70/109$ does.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+In each case the solution lies in the cube and is the only point of an intersection of hyperplanes of
+$\mathcal{A}_q$ and fixation hyperplanes, so it is a vertex; Propositions \ref{prop:nine} and
+\ref{prop:ten-eleven} give its denominator.
+\end{proof}
+
+**Verification.** The relations, the fixations, the determinants and the denominators were checked by two separate
+exact-arithmetic programs, one using only substitution and a rank computation, the other solving every system from
+scratch (Section \ref{sec:code}). For $q = 9$ and $q = 11$ we also proved, in Lean 4 with Mathlib [11], that the
+system has exactly the stated solution (by linear arithmetic over $\mathbb{R}$), that it lies in the unit cube, and
+that its denominator is $37$, respectively $109$.
+
+**Other vertices nearby.** For $q = 9$ the configuration lies on a flat of dimension $3$: the relations alone
+determine it up to translation and scaling, and the three fixations normalise both. For $q = 10$ and $11$ the flats
+have dimension $4$. These are the two cases allowed by Lemma \ref{lem:twovalue} below.
+
+# Eight or fewer queens
+
+\begin{lemma}[two values]\label{lem:twovalue}
+Let $z$ be a vertex of $([0,1]^{2q}, \mathcal{A}_q)$. Then the denominator of $z$ is the least common multiple of
+denominators of vertices $w$ for $q_1, \dots, q_r$ queens, $q_1 + \dots + q_r \le q$, each of which is the only
+point of $G \cap \{w_T = b\}$ for a flat $G$ whose relations link all its queens, which forces no two queens onto
+one square, and which has dimension $3$ or $4$, with $|T| = \dim G$ and $b \in \{0,1\}^T$; or which is integral.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the intersection of all hyperplanes of $\mathcal{A}_q$ containing $z$, and $T$ the set of coordinates of
+$z$ equal to $0$ or $1$. Since $z$ is a vertex, $\{z\} = L \cap \{w_T = z_T\}$.
+
+\emph{Components.} The relations defining $L$ form a graph on the queens; $L$ is the product of the flats of its
+connected components, and $z$ splits accordingly into points $z^{(c)}$, each the only point of its component's flat
+with its own fixations. The denominator of $z$ is the least common multiple of theirs. A component that forces two
+queens onto one square is a flat for one queen fewer, with the same point. So we may assume $L$ connected without
+forced coincidences.
+
+\emph{Two values.} Group the coordinates in $T$ by axis and value. Two $x$-coordinates fixed to the same value put two
+queens in one column, which is a hyperplane of $\mathcal{A}_q$; likewise for $y$. Since $L$ already lies in every
+hyperplane of $\mathcal{A}_q$ through $z$, these column and row relations hold on $L$, and $z$ is the only point of
+$L \cap \{w_t = z_t : t \in T'\}$ where $T'$ keeps one coordinate of each group. There are at most four groups
+($x$ or $y$, value $0$ or $1$), so $\dim L \le |T'| \le 4$. Every flat contains the two translations, so
+$\dim L \ge 2$, and $\dim L = 2$ means that all queens of the component are on one square, which we excluded unless
+the component has one queen, in which case $z^{(c)}$ is integral. Finally $\dim L = |T'|$ after dropping redundant
+fixations.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+$F_a F_b \le F_{a+b}$ for all $a, b \ge 1$.
+\end{lemma}
+
+\begin{proof}
+$F_{a+b} = F_a F_{b+1} + F_{a-1} F_b \ge F_a F_b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:small}]
+The spiral of [5, Section 6] is a vertex with denominator $F_q$, so it remains to bound every vertex. By Lemmas
+\ref{lem:twovalue} and \ref{lem:product} and induction on $q$, it suffices to show, for each $k \le 8$, that every
+point $G \cap \{w_T = b\}$ as in Lemma \ref{lem:twovalue} has denominator at most $F_k$; note that this point need
+not lie in the cube, so the statement checked is slightly stronger than needed.
+
+The flats of $\mathcal{A}_k$ come in classes under the group generated by permuting the queens, exchanging the
+axes and reflecting one axis. Each element acts as $w \mapsto Aw + c$ with $A$ a signed permutation matrix and
+$c$ integral (a reflection is $x \mapsto 1 - x$), and maps fixations at $0$ or $1$ to fixations at $0$ or $1$,
+because flats are invariant under translation. So it suffices to treat one flat per class. The classes, with their
+partitions of the queens by column, row, diagonal and antidiagonal, were computed in our work on seven and eight
+queens [8, 9] (program \texttt{canon\_flats.cpp}). For each class that links all queens, forces no coincidence and has
+dimension $3$ or $4$, we computed a rational basis of the flat, and for every set $T$ of $\dim G$ coordinates and
+every $b \in \{0,1\}^T$ the point and its denominator, in exact integer arithmetic. Table \ref{tab:computation}
+gives the results.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrc}
+\toprule
+$k$ & connected classes, no coincidence & of dimension 3 or 4 & largest denominator & $F_k$ \\
+\midrule
+$5$ & $363$ & $172$ & $5$ & $5$ \\
+$6$ & $5{,}364$ & $2{,}094$ & $8$ & $8$ \\
+$7$ & $107{,}219$ & $37{,}179$ & $13$ & $13$ \\
+$8$ & --- & $910{,}864$ & $21$ & $21$ \\
+\bottomrule
+\end{tabular}
+\caption{The exhaustive computation. For $k \le 7$ all connected classes were also checked with every coordinate
+set $T$, without the reduction, with the same maxima ($2.07$ billion flats at $k = 7$ before the symmetry
+reduction). For $k \le 4$ the maxima are $1, 1, 2, 3$.}
+\label{tab:computation}
+\end{table}
+
+For $k = 8$ the computation agrees with our eight-queens computation [9], which found the vertices of all the
+polytopes in the inclusion–exclusion and reported $21$ as the largest vertex denominator.
+
+# How the configurations were found {#sec:search}
+
+We set out to prove the Fibonacci bound. By Lemma \ref{lem:twovalue} it suffices to bound, for each connected flat
+$G$ and coordinate set $T$, the minor $|\det N_T|$ of a basis $N$ of the lattice $G \cap \mathbb{Z}^{2k}$, which is
+the index of the projection of that lattice to the coordinates in $T$. This bound holds, with equality, for every
+$k \le 7$. Expanding $\det[B; e_T]$ for a set $B$ of relations by the Laplace rule splits it into pairs of spanning
+trees, one on the $x$-side and one on the $y$-side. That suggested a purely combinatorial bound on the number of
+such pairs, but it is false: a $k = 11$ instance has $90 > F_{11}$ pairs. In that instance the lattice spanned by
+the relations has index $3$ in its saturation, and the true minor is only $30$.
+
+Searching on the minor itself then found the counterexamples. A beam search that adds one queen at a time on two
+lines, in the manner of the discrete Fibonacci spiral, reaches exactly $F_k$ for every $k \le 12$ and never more.
+Hill-climbing from the $90$-pair configuration, changing one relation at a time among flats of dimension at most
+$4$, found the $11$-queen flat with minor $109$. An exhaustive search of its neighbourhood one queen down (delete a
+queen, then add every one or two relations) found the $10$-queen configuration, and the same search from that
+configuration found the $9$-queen one. Each candidate was then checked exactly, with the strict definition of a
+vertex (fixations at $0$ or $1$, point in the cube).
+
+So the counterexamples are not spiral-like: in the $9$-queen configuration every queen lies on at least three
+relations.
+
+# Open questions {#sec:open}
+
+1. **Kotěšovec's conjecture at $q = 9$.** Does the period of $a_9(n)$ have the factor $37$? Equivalently, does the
+   generating function $\sum_n a_9(n) x^n$ have a pole at a primitive $37$th root of unity? Only the polytopes of
+   the inclusion–exclusion with a face whose index is divisible by $37$ can contribute such a pole, so this may be
+   decidable without computing $a_9$, which is out of reach.
+2. **The largest vertex denominator** $\Delta_q$ for $q \ge 9$. We know $\Delta_9 \ge 37$, $\Delta_{10} \ge 56$,
+   $\Delta_{11} \ge 109$. Is $\Delta_q > F_q$ for every $q \ge 9$, and how fast does $\Delta_q$ grow?
+3. **Conjecture 6.2 of [5]** asks whether every integer between $1$ and $F_q$ is a vertex denominator; [5,
+   Example 6.3] confirms it for $q \le 8$. Which integers above $F_q$ occur for $q \ge 9$?
+4. **Structure.** Describe the flats that carry large denominators. The spiral attains $F_q$ on a flat of dimension
+   $3$; so does the $9$-queen configuration, with a different pattern of relations.
+
+# Code availability {#sec:code}
+
+The programs, their outputs, the Lean proofs and the source of this paper are archived at Zenodo and maintained on
+GitHub under the MIT license:
+
+- archive (the DOI resolves to the latest version): DOI to be added
+- repository: `\url{https://github.com/Mind37/queens-vertex-denominators}`{=latex}
+
+The check of Theorem \ref{thm:main} needs only Python 3 and runs in a second; the Lean proofs need Lean 4 and
+Mathlib. The computation for Theorem \ref{thm:small} needs NumPy and takes about 20 minutes for $k = 8$ on ten
+cores.
+
+# Acknowledgments {.unnumbered}
+
+The conjectures and the theory they live in are Seth Chaiken's, Christopher Hanusa's and Thomas Zaslavsky's, and
+the problem goes back to Václav Kotěšovec. The software, computations and drafting of this paper were carried out
+with some assistance from Anthropic Claude Opus 5.5, and the starting configuration of Section \ref{sec:search} came
+from a review of the work with a second AI system. The author reviewed the work and takes full responsibility for
+it.
+
+# References {.unnumbered}
+
+\small
+
+[1] J. Bell and B. Stevens, A survey of known results and research areas for $n$-queens, *Discrete Math.* 309(1)
+(2009), 1--31.
+
+[2] M. Beck and T. Zaslavsky, Inside-out polytopes, *Adv. Math.* 205 (2006), 134--162.
+
+[3] S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A $q$-queens problem. I. General theory, *Electron. J. Combin.*
+21(3) (2014), P3.33. arXiv:1303.1879.
+
+[4] S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A $q$-queens problem. II. The square board, *J. Algebraic Combin.*
+41 (2015), 619--642. arXiv:1402.4880.
+
+[5] S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A $q$-queens problem. IV. Attacking configurations and their
+denominators, *Discrete Math.* 343(2) (2020), 111649. arXiv:1807.04741.
+
+[6] S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A $q$-queens problem. V. Some of our favorite pieces: queens,
+bishops, rooks, and nightriders, *J. Korean Math. Soc.* 57(6) (2020), 1407--1433. arXiv:1609.00853.
+
+[7] V. Kotěšovec, *Non-attacking chess pieces (chess and mathematics)*, 6th ed., 2013. Available at
+<https://oeis.org/wiki/User:Vaclav_Kotesovec>.
+
+[8] B. Parker, Seven nonattacking queens on an $n \times n$ board: the exact generating function and a minimal
+recurrence of order 197, 2026. <https://github.com/Mind37/seven-queens>.
+
+[9] B. Parker, Eight nonattacking queens on an $n \times n$ board: the exact generating function and a minimal
+recurrence of order 477, 2026. doi:10.5281/zenodo.24991427.
+
+[10] OEIS Foundation Inc., *The On-Line Encyclopedia of Integer Sequences*, <https://oeis.org>: A178721 (seven
+queens) and A252593 (eight queens).
+
+[11] The mathlib Community, The Lean mathematical library, in *Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs (CPP 2020)*, 2020, 367--381.
+
+\normalsize

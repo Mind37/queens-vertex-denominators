@@ -1,0 +1,7 @@
+k = 2: 2 connected flat classes (4 flats); largest box-free vertex denominator 1, F_k = 1: ok; denominators [1]; attained by classes [1, 2]
+k = 3: 7 connected flat classes (64 flats); largest box-free vertex denominator 2, F_k = 2: ok; denominators [1, 2]; attained by classes [8, 12]
+k = 4: 45 connected flat classes (2200 flats); largest box-free vertex denominator 3, F_k = 3: ok; denominators [1, 2, 3]; attained by classes [65, 76, 83]
+k = 5: 363 connected flat classes (136504 flats); largest box-free vertex denominator 5, F_k = 5: ok; denominators [1, 2, 3, 4, 5]; attained by classes [528, 557, 558, 602, 624]
+k = 6: 5364 connected flat classes (13723324 flats); largest box-free vertex denominator 8, F_k = 8: ok; denominators [1, 2, 3, 4, 5, 6, 7, 8]; attained by classes [7352, 7367, 7464, 7790, 8033]
+k = 7: 107219 connected flat classes (2073550168 flats); largest box-free vertex denominator 13, F_k = 13: ok; denominators [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; attained by classes [129950, 135097, 135833, 137570, 140966, 141143, 141308, 141766, 141914, 142350]
+cross-check: all 363 k = 5 classes give the same denominator sets as virtual_vertices.point_dens (exact fractions)
