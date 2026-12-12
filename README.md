@@ -1,9 +1,14 @@
-# Vertex denominators for nonattacking queens exceed the Fibonacci numbers from nine queens on
+# Counterexamples to the Fibonacci conjecture for vertex denominators of nonattacking queens
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109041.svg)](https://doi.org/10.5281/zenodo.25109041)
 
 Archived at Zenodo: [10.5281/zenodo.25109041](https://doi.org/10.5281/zenodo.25109041) always resolves to the latest
 version.
+- **Version 1.0.3** revises the paper after a review: a new title; a hand proof of the nine-queen case that reduces
+  to a 2 × 2 determinant; all three configurations shown to lie on dimension-3 flats (the ten- and eleven-queen
+  systems now use the column relation each satisfies in place of a redundant fixation, also in `check/` and
+  `lean/`); the computation for q ≤ 8 now in exact integer arithmetic (`exhaustive/vv_lowdim.py`); a completeness
+  argument for the enumeration; corrections to the open questions.
 - **Version 1.0.2** expands the paper's introduction (history of the problem, the related results and conjectures of
   Chaiken, Hanusa and Zaslavsky, periods versus denominators); the code is unchanged.
 - **Version 1.0.1** adds this DOI to the paper; the code is unchanged.
@@ -20,7 +25,8 @@ proofs behind it. Its results:
 
 - **Theorem 1.** For q = 9, 10, 11 there are vertex configurations with denominators **37 > F₉ = 34**,
   **56 > F₁₀ = 55** and **109 > F₁₁ = 89**. Each is the unique solution of an integer linear system whose
-  determinant is, up to sign, exactly the denominator.
+  determinant is, up to sign, exactly the denominator. For nine queens the system reduces by hand to the 2 × 2
+  determinant −37 (paper, Proposition 4). All three lie on attack flats of dimension 3, like the Fibonacci spiral.
 - **Corollary 2.** Conjecture 6.1 fails for q = 9, 10, 11 and Conjecture 6.5 for q = 9 and 11. The primes 37 and
   109 divide the denominator for every q ≥ 9, respectively q ≥ 11.
 - **Theorem 3.** For every q ≤ 8 the largest vertex denominator is exactly F_q. So nine is the smallest number of
@@ -74,8 +80,8 @@ NumPy is needed.
 ```
 cd exhaustive
 python3 virtual_vertices_fast.py 7                                 # every connected class, every T  (~1 min)
-python3 vv_lowdim.py 7                                             # dimension 3 and 4 only (Lemma 6) (~10 s)
-python3 vv_lowdim.py 8 ../data/classes_q8_dim34.tsv.gz             # q = 8                             (~20 min, 10 cores)
+python3 vv_lowdim.py 7                                             # dimension 3 and 4 only (Lemma 6), exact (~10 s)
+python3 vv_lowdim.py 8 ../data/classes_q8_dim34.tsv.gz             # q = 8, exact                      (~12 min, 10 cores)
 ```
 
 `data/classes_q<k>.tsv` are the classes of flats of the attack arrangement under queen permutations and the

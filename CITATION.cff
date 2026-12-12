@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Vertex denominators for nonattacking queens exceed the Fibonacci numbers from nine queens on: paper and code"
+title: "Counterexamples to the Fibonacci conjecture for vertex denominators of nonattacking queens: paper and code"
 authors:
   - family-names: Parker
     given-names: Bill
@@ -13,8 +13,8 @@ identifiers:
     value: "10.5281/zenodo.25109042"
     description: "Version 1.0.0"
 repository-code: "https://github.com/Mind37/queens-vertex-denominators"
-version: "1.0.2"
-date-released: "2026-12-11"
+version: "1.0.3"
+date-released: "2026-12-12"
 keywords:
   - nonattacking queens
   - inside-out polytope

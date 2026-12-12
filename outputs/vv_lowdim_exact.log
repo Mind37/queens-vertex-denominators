@@ -1,0 +1,8 @@
+k = 2: 2 connected classes of dimension <= 4 without coincidences; largest box-free denominator 1 (class 1); largest in-box denominator 1 (class 1); F_k = 1
+k = 3: 7 connected classes of dimension <= 4 without coincidences; largest box-free denominator 2 (class 8); largest in-box denominator 2 (class 8); F_k = 2
+k = 4: 29 connected classes of dimension <= 4 without coincidences; largest box-free denominator 3 (class 65); largest in-box denominator 3 (class 65); F_k = 3
+k = 5: 172 connected classes of dimension <= 4 without coincidences; largest box-free denominator 5 (class 557); largest in-box denominator 5 (class 557); F_k = 5
+k = 6: 2094 connected classes of dimension <= 4 without coincidences; largest box-free denominator 8 (class 7790); largest in-box denominator 8 (class 7790); F_k = 8
+k = 7: 37179 connected classes of dimension <= 4 without coincidences; largest box-free denominator 13 (class 129950); largest in-box denominator 13 (class 129950); F_k = 13
+k = 8: 910864 connected classes of dimension <= 4 without coincidences; largest box-free denominator 21 (class 3327389); largest in-box denominator 21 (class 3327389); F_k = 21
+(exact integer arithmetic; k = 8 from the eight-queens class list, 11 min 48 s on 10 cores)

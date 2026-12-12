@@ -4,7 +4,8 @@ dimension <= DMAX (default 4). By the two-value lemma (paper, Lemma 6) every box
 given the maxima for smaller k.
 Reads a class file in the engine's format (id, rank = codimension, orbit, mu, connected, parts x;y;d;a); the file is
 only read. For each connected class without forced coincidence and of dimension <= DMAX: all coordinate sets T and
-all b in {0,1}^T (virtual_vertices_fast.flat_dens, exact integer arithmetic with an exactness check). Also reports
+all b in {0,1}^T, in pure integer arithmetic (exact_dens: determinants and adjugates by the permutation
+expansion, with an explicit overflow bound; no floating point). Also reports
 the largest denominator among points inside the box [0,1]^2k (after an integer translation, which the flats allow).
 Usage: python3 vv_lowdim.py K [CLASSFILE] [DMAX] [processes]
   CLASSFILE defaults to ../data/classes_q<K>.tsv (or .tsv.gz); for K = 8 use ../data/classes_q8_dim34.tsv.gz, the
@@ -12,7 +13,8 @@ Usage: python3 vv_lowdim.py K [CLASSFILE] [DMAX] [processes]
 """
 import sys
 import os
-from itertools import combinations, product
+from itertools import combinations, product, permutations
+from math import factorial
 from math import gcd, floor
 from multiprocessing import Pool
 
@@ -21,35 +23,56 @@ import numpy as np
 import virtual_vertices_fast as V
 
 
-def inbox_max(N):
-    """Largest denominator over the points z = P b / det that lie in the box [0,1]^2k (exact; fixings exactly 0 or 1).
-    (An earlier version also allowed an integer translation into the box, which can leave the vertex set; the k = 8
-    conclusion is unaffected because the box-free maximum, 21, bounds the in-box one.)"""
+def _perm_det(Ms):
+    """Exact determinants of a stack of small integer matrices (shape (m, d, d), d <= 4) by the permutation
+    expansion: sums of signed products of int64 entries, no floating point."""
+    m, d, _ = Ms.shape
+    if d == 0:
+        return np.ones(m, dtype=np.int64)
+    total = np.zeros(m, dtype=np.int64)
+    for perm in permutations(range(d)):
+        inv = sum(1 for i in range(d) for j in range(i + 1, d) if perm[i] > perm[j])
+        term = np.ones(m, dtype=np.int64)
+        for i in range(d):
+            term = term * Ms[:, i, perm[i]]
+        total += -term if inv % 2 else term
+    return total
+
+
+def exact_dens(N):
+    """(largest box-free denominator, largest in-box denominator) over all coordinate sets T and b in {0,1}^T for
+    the flat with integer basis N (n x d, d <= 4). Pure integer arithmetic: determinants and adjugates by the
+    permutation expansion, overflow excluded by an explicit bound, M adj(M) = det(M) I checked."""
     n, d = N.shape
-    k = n // 2
-    best = 0
+    B = int(np.abs(N).max())
+    if d * factorial(d) * max(B, 1) ** d >= 2 ** 62:
+        raise SystemExit(f"entries too large for exact int64 arithmetic: max |N| = {B}, d = {d}")
     Ts = np.array(list(combinations(range(n), d)), dtype=np.int64)
-    Ms = N[Ts]
-    dets = np.rint(np.linalg.det(Ms.astype(float))).astype(np.int64)
+    Ms = N[Ts]  # (m, d, d)
+    dets = _perm_det(Ms)
     ok = dets != 0
     Ts, Ms, dets = Ts[ok], Ms[ok], dets[ok]
     if not len(dets):
-        return 0
-    adj = np.rint(np.linalg.inv(Ms.astype(float)) * dets[:, None, None]).astype(np.int64)
-    P = N[None, :, :] @ adj
+        return 0, 0
+    m = len(dets)
+    adj = np.zeros((m, d, d), dtype=np.int64)
+    for i in range(d):
+        for j in range(d):
+            rows = [r for r in range(d) if r != i]
+            cols = [c for c in range(d) if c != j]
+            minor = Ms[:, rows][:, :, cols]
+            adj[:, j, i] = (-1) ** (i + j) * _perm_det(minor)
+    if not np.array_equal(Ms @ adj, dets[:, None, None] * np.eye(d, dtype=np.int64)[None]):
+        raise SystemExit("adjugate check failed")
+    P = N[None, :, :] @ adj  # z = P b / det
     Bm = np.array(list(product((0, 1), repeat=d)), dtype=np.int64).T
     Z = P @ Bm  # (m, n, 2^d), numerators over det
-    D = dets[:, None, None]
-    # strict: the point itself (fixings exactly 0 or 1) must lie in [0,1]^2k; no translation
-    sgn = np.sign(dets)[:, None, None]
-    Zs = Z * sgn  # numerators over |det|
-    Dabs = np.abs(D)
-    fits = ((Zs >= 0) & (Zs <= Dabs)).all(axis=1)
-    if not fits.any():
-        return 0
     g = np.gcd.reduce(Z, axis=1)
-    den = np.abs(dets)[:, None] // np.gcd(np.abs(dets)[:, None], g)
-    return int(den[fits].max())
+    D = np.abs(dets)[:, None]
+    den = D // np.gcd(D, g)
+    sgn = np.sign(dets)[:, None, None]
+    fits = ((Z * sgn >= 0) & (Z * sgn <= D[:, :, None])).all(axis=1)  # the point itself lies in [0,1]^2k
+    return int(den.max()), int(den[fits].max()) if fits.any() else 0
 
 
 def work(item):
@@ -59,8 +82,8 @@ def work(item):
     d = N.shape[1]
     if d > dmax:
         return cid, d, 0, 0
-    ds = V.flat_dens(N)
-    return cid, d, (max(ds) if ds else 0), inbox_max(N)
+    mf, mb = exact_dens(N)
+    return cid, d, mf, mb
 
 
 def classes(k, path, dmax):
