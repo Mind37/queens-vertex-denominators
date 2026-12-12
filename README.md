@@ -4,6 +4,8 @@
 
 Archived at Zenodo: [10.5281/zenodo.25109041](https://doi.org/10.5281/zenodo.25109041) always resolves to the latest
 version.
+- **Version 1.0.2** expands the paper's introduction (history of the problem, the related results and conjectures of
+  Chaiken, Hanusa and Zaslavsky, periods versus denominators); the code is unchanged.
 - **Version 1.0.1** adds this DOI to the paper; the code is unchanged.
 - **Version 1.0.0** is [10.5281/zenodo.25109042](https://doi.org/10.5281/zenodo.25109042).
 

@@ -104,42 +104,86 @@ since a period can be smaller than the denominator.
 
 \section{Introduction}\label{introduction}
 
-Let \(a_q(n)\) be the number of ways to place \(q\) mutually
-nonattacking queens on an \(n \times n\) chessboard. In a series of
-papers {[}3, 4, 5, 6{]} Chaiken, Hanusa and Zaslavsky (CHZ) developed
-the theory of these counts through inside-out polytopes {[}2{]}:
-\(a_q(n)\), times \(q!\), counts the lattice points of the open dilate
-of the cube \([0,1]^{2q}\) by \(n+1\) that avoid the hyperplanes on
-which two queens attack each other. Hence \(a_q(n)\) is a
-quasipolynomial in \(n\), and its period divides the \emph{denominator}
-\(D_q\) of the inside-out polytope, the least common multiple of the
-denominators of its vertices.
+The eight queens puzzle asks for a way to place eight queens on a
+chessboard so that no two attack each other, that is, no two share a
+row, a column or a diagonal. Max Bezzel posed it in 1848; Franz Nauck
+published all 92 solutions in 1850 and asked the same question for \(n\)
+queens on an \(n \times n\) board {[}2{]}. The number of solutions of
+that problem is known exactly only for \(n \le 29\) (OEIS A000170
+{[}11{]}), and its rate of growth was determined only in 2021 {[}14{]}.
 
-Kotěšovec {[}7{]} computed \(a_q(n)\) for small \(q\) and conjectured
-that the period is \(\operatorname{lcm}(1, 2, \dots,
-F_q)\), where \(F_q\) is the Fibonacci number (\(F_1 = F_2 = 1\),
-\(F_{q+1} = F_q + F_{q-1}\)). CHZ explained the appearance of the
-Fibonacci numbers: in Part IV {[}5{]} they constructed, for every \(q\),
-a vertex configuration, the \emph{discrete Fibonacci spiral}, whose
-denominator is \(F_q\). They conjectured that this is the maximum.
+A second line of work fixes the number of queens and lets the board
+grow. Let \(a_q(n)\) be the number of ways to place \(q\) mutually
+nonattacking queens on an \(n \times n\) board. Lucas found \(a_2(n)\)
+in 1891 and Landau \(a_3(n)\) in 1896. Formulas for four, five and six
+queens were found by computer, by Kotěšovec and Karavaev, between 1992
+and 2010 {[}8{]}, and the cases \(q = 7\) and \(q = 8\) were settled
+recently {[}12, 13{]}. Each formula is a \emph{quasipolynomial}: a
+polynomial in \(n\) whose coefficients depend on \(n\) modulo a
+\emph{period}. The periods grow quickly, and Kotěšovec noticed a pattern
+in them. For \(q = 1, \dots, 7\) they are
+\(1, 1, 2, 6, 60, 840, 360360\), which is
+\(\operatorname{lcm}(1, 2, \dots, F_q)\), where \(F_q\) is the Fibonacci
+number (\(F_1 = F_2 = 1\), \(F_{q+1} = F_q + F_{q-1}\)). He conjectured
+that this holds for every \(q\) {[}8{]}. For \(q = 8\) the period is
+indeed \(232{,}792{,}560 = \operatorname{lcm}(1, \dots, 21)\) {[}13{]}.
+
+Chaiken, Hanusa and Zaslavsky (CHZ) explained where such periods come
+from in a series of papers {[}3--7{]}, using the inside-out polytopes of
+Beck and Zaslavsky {[}1{]}. The number of ordered placements,
+\(q!\,a_q(n)\), counts the lattice points in the open dilate of the cube
+\([0,1]^{2q}\) by \(n+1\) that avoid the hyperplanes on which two queens
+attack each other. So \(a_q(n)\) is a quasipolynomial, and its period
+divides the \emph{denominator} \(D_q\) of the inside-out polytope: the
+least common multiple of the denominators of its vertices. A vertex is a
+\emph{vertex configuration}: queens forced into a single position by
+attacks among themselves and by the edges of the board. Its denominator
+is the size of the smallest board on which that configuration can be
+drawn with whole-number coordinates. So the question becomes how large
+such forced configurations can be.
+
+In Part IV {[}6{]} CHZ answered half of it. They constructed, for every
+\(q\), a vertex configuration called the \emph{discrete Fibonacci
+spiral}, built by adding queens one at a time on two lines through
+earlier ones, whose denominator is \(F_q\). This explains the Fibonacci
+numbers in Kotěšovec's periods. They also showed that the denominators
+of every piece with three or more moves grow at least exponentially in
+\(q\) {[}6, Theorem 5.6{]}, and gave exact formulas for pieces with one
+move and for pieces with two moves, one of them horizontal. For the
+queen they made three conjectures:
 
 \begin{quote}
-\textbf{Conjecture 6.1 of {[}5{]}.} The largest denominator that appears
+\textbf{Conjecture 6.1 of {[}6{]}.} The largest denominator that appears
 in any vertex configuration for \(q\) queens is \(F_q\).
 \end{quote}
 
 \begin{quote}
-\textbf{Conjecture 6.5 of {[}5{]}.} The denominator of the inside-out
+\textbf{Conjecture 6.2 of {[}6{]}.} For every integer \(\delta\) between
+\(1\) and \(F_q\) there is a vertex configuration of \(q\) queens with
+denominator \(\delta\).
+\end{quote}
+
+\begin{quote}
+\textbf{Conjecture 6.5 of {[}6{]}.} The denominator of the inside-out
 polytope for \(q\) queens is exactly
 \(\operatorname{lcm}(1, 2, \dots, F_q)\).
 \end{quote}
 
-Conjecture 6.5 is their denominator analogue of Kotěšovec's period
-conjecture (Conjecture 6.4 of {[}5{]}). CHZ hoped their theory might
-yield a proof of it, and in Part V {[}6{]} they wrote that a proof of
-Kotěšovec's denominators ``seems to call for a new theoretical leap
-forward''. The present work began as an attempt at the upper bound in
-Conjecture 6.1.
+Conjecture 6.5 is the denominator analogue of Kotěšovec's period
+conjecture (Conjecture 6.4 of {[}6{]}). The two need not agree: in
+Ehrhart theory the period of a quasipolynomial can be a proper divisor
+of the denominator {[}9{]}, although CHZ observed that for the pieces
+they computed the period equals the denominator {[}6, Section 2.2{]}. In
+Part V {[}7{]} they wrote that a proof of Kotěšovec's denominators
+``seems to call for a new theoretical leap forward''.
+
+Our computations of the exact generating functions for seven and eight
+queens {[}12, 13{]} confirmed Kotěšovec's denominators for those two
+values of \(q\). The eight-queens computation also found the vertices of
+every polytope in its inclusion--exclusion, and their largest
+denominator was \(21 = F_8\), as Conjecture 6.1 predicts. The present
+work began as an attempt to prove the upper bound of Conjecture 6.1 for
+every \(q\), as a step toward Kotěšovec's conjecture.
 
 \textbf{Results.} The bound fails.
 
@@ -149,14 +193,14 @@ $109$ respectively. These exceed $F_9 = 34$, $F_{10} = 55$ and $F_{11} = 89$.
 \end{theorem}
 
 \begin{corollary}\label{cor:conj}
-Conjecture 6.1 of [5] is false for $q = 9, 10, 11$. Conjecture 6.5 is false for $q = 9$ and $q = 11$. Moreover
+Conjecture 6.1 of [6] is false for $q = 9, 10, 11$. Conjecture 6.5 is false for $q = 9$ and $q = 11$. Moreover
 $37 \mid D_q$ for every $q \ge 9$ and $109 \mid D_q$ for every $q \ge 11$.
 \end{corollary}
 
 \begin{proof}
 The first statement is Theorem \ref{thm:main}. The primes $37$ and $109$ do not divide
 $\operatorname{lcm}(1, \dots, 34)$ and $\operatorname{lcm}(1, \dots, 89)$, but they divide $D_9$ and $D_{11}$.
-By [5, Proposition 2.2], $D_q \mid D_{q'}$ whenever $q < q'$.
+By [6, Proposition 2.2], $D_q \mid D_{q'}$ whenever $q < q'$.
 \end{proof}
 
 \begin{theorem}\label{thm:small}
@@ -167,8 +211,8 @@ Theorem \ref{thm:small} rests on a reduction (Lemma \ref{lem:twovalue}):
 every vertex denominator is attained at a point cut out from a connected
 flat of dimension \(3\) or \(4\) by at most four coordinates fixed at
 \(0\) or \(1\). An exhaustive computation over these flats, using the
-classification of flats from our earlier work on eight queens {[}8,
-9{]}, then gives the maximum. Together the two theorems show that nine
+classification of flats from our earlier work on eight queens {[}12,
+13{]}, then gives the maximum. Together the two theorems show that nine
 is the smallest number of queens for which the Fibonacci bound fails.
 
 Theorem \ref{thm:main} does not decide Kotěšovec's conjecture. The
@@ -197,8 +241,8 @@ the cube lie in the hyperplanes \(x_i = 0\), \(x_i = 1\), \(y_i = 0\),
 A \emph{vertex} of the inside-out polytope
 \(([0,1]^{2q}, \mathcal{A}_q)\) is a point of \([0,1]^{2q}\) that is the
 only point of some intersection of hyperplanes of \(\mathcal{A}_q\) and
-fixation hyperplanes {[}5, Section 2.1{]}. Its \emph{denominator} is the
-least \(N \ge 1\) such that \(Nz\) is integral. Equivalently {[}5, Lemma
+fixation hyperplanes {[}6, Section 2.1{]}. Its \emph{denominator} is the
+least \(N \ge 1\) such that \(Nz\) is integral. Equivalently {[}6, Lemma
 2.1{]}, it is the least \(N\) for which the same relations, with
 fixations \(x_i, y_i \in \{0, N\}\), have an integral solution: the
 \emph{integral form} of the configuration on \([0, N]^2\). A \emph{flat}
@@ -303,7 +347,7 @@ and the denominators were checked by two separate exact-arithmetic
 programs, one using only substitution and a rank computation, the other
 solving every system from scratch (Section \ref{sec:code}). For
 \(q = 9\) and \(q = 11\) we also proved, in Lean 4 with Mathlib
-{[}11{]}, that the system has exactly the stated solution (by linear
+{[}10{]}, that the system has exactly the stated solution (by linear
 arithmetic over \(\mathbb{R}\)), that it lies in the unit cube, and that
 its denominator is \(37\), respectively \(109\).
 
@@ -351,7 +395,7 @@ $F_{a+b} = F_a F_{b+1} + F_{a-1} F_b \ge F_a F_b$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{thm:small}]
-The spiral of [5, Section 6] is a vertex with denominator $F_q$, so it remains to bound every vertex. By Lemmas
+The spiral of [6, Section 6] is a vertex with denominator $F_q$, so it remains to bound every vertex. By Lemmas
 \ref{lem:twovalue} and \ref{lem:product} and induction on $q$, it suffices to show, for each $k \le 8$, that every
 point $G \cap \{w_T = b\}$ as in Lemma \ref{lem:twovalue} has denominator at most $F_k$; note that this point need
 not lie in the cube, so the statement checked is slightly stronger than needed.
@@ -361,7 +405,7 @@ axes and reflecting one axis. Each element acts as $w \mapsto Aw + c$ with $A$ a
 $c$ integral (a reflection is $x \mapsto 1 - x$), and maps fixations at $0$ or $1$ to fixations at $0$ or $1$,
 because flats are invariant under translation. So it suffices to treat one flat per class. The classes, with their
 partitions of the queens by column, row, diagonal and antidiagonal, were computed in our work on seven and eight
-queens [8, 9] (program \texttt{canon\_flats.cpp}). For each class that links all queens, forces no coincidence and has
+queens [12, 13] (program \texttt{canon\_flats.cpp}). For each class that links all queens, forces no coincidence and has
 dimension $3$ or $4$, we computed a rational basis of the flat, and for every set $T$ of $\dim G$ coordinates and
 every $b \in \{0,1\}^T$ the point and its denominator, in exact integer arithmetic. Table \ref{tab:computation}
 gives the results.
@@ -386,7 +430,7 @@ reduction). For $k \le 4$ the maxima are $1, 1, 2, 3$.}
 \end{table}
 
 For \(k = 8\) the computation agrees with our eight-queens computation
-{[}9{]}, which found the vertices of all the polytopes in the
+{[}13{]}, which found the vertices of all the polytopes in the
 inclusion--exclusion and reported \(21\) as the largest vertex
 denominator.
 
@@ -440,7 +484,7 @@ never exceeds \(F_q\) in our searches.
   \(\Delta_{11} \ge 109\). Is \(\Delta_q > F_q\) for every \(q \ge 9\),
   and how fast does \(\Delta_q\) grow?
 \item
-  \textbf{Conjecture 6.2 of {[}5{]}} asks whether every integer between
+  \textbf{Conjecture 6.2 of {[}6{]}} asks whether every integer between
   \(1\) and \(F_q\) is a vertex denominator; {[}5, Example 6.3{]}
   confirms it for \(q \le 8\). Which integers above \(F_q\) occur for
   \(q \ge 9\)?
@@ -486,11 +530,11 @@ the work and takes full responsibility for it.
 
 \small
 
-{[}1{]} J. Bell and B. Stevens, A survey of known results and research
-areas for \(n\)-queens, \emph{Discrete Math.} 309(1) (2009), 1--31.
-
-{[}2{]} M. Beck and T. Zaslavsky, Inside-out polytopes, \emph{Adv.
+{[}1{]} M. Beck and T. Zaslavsky, Inside-out polytopes, \emph{Adv.
 Math.} 205 (2006), 134--162.
+
+{[}2{]} J. Bell and B. Stevens, A survey of known results and research
+areas for \(n\)-queens, \emph{Discrete Math.} 309(1) (2009), 1--31.
 
 {[}3{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
 problem. I. General theory, \emph{Electron. J. Combin.} 21(3) (2014),
@@ -501,33 +545,45 @@ problem. II. The square board, \emph{J. Algebraic Combin.} 41 (2015),
 619--642. arXiv:1402.4880.
 
 {[}5{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
+problem. III. Nonattacking partial queens, \emph{Australas. J. Combin.}
+74 (2019), 305--331.
+
+{[}6{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
 problem. IV. Attacking configurations and their denominators,
 \emph{Discrete Math.} 343(2) (2020), 111649. arXiv:1807.04741.
 
-{[}6{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
+{[}7{]} S. Chaiken, C. R. H. Hanusa and T. Zaslavsky, A \(q\)-queens
 problem. V. Some of our favorite pieces: queens, bishops, rooks, and
 nightriders, \emph{J. Korean Math. Soc.} 57(6) (2020), 1407--1433.
 arXiv:1609.00853.
 
-{[}7{]} V. Kotěšovec, \emph{Non-attacking chess pieces (chess and
+{[}8{]} V. Kotěšovec, \emph{Non-attacking chess pieces (chess and
 mathematics)}, 6th ed., 2013. Available at
 \url{https://oeis.org/wiki/User:Vaclav_Kotesovec}.
 
-{[}8{]} B. Parker, Seven nonattacking queens on an \(n \times n\) board:
-the exact generating function and a minimal recurrence of order 197,
-2026. \url{https://github.com/Mind37/seven-queens}.
+{[}9{]} T. B. McAllister and K. M. Woods, The minimum period of the
+Ehrhart quasi-polynomial of a rational polytope, \emph{J. Combin. Theory
+Ser. A} 109 (2005), 345--352.
 
-{[}9{]} B. Parker, Eight nonattacking queens on an \(n \times n\) board:
-the exact generating function and a minimal recurrence of order 477,
-2026. doi:10.5281/zenodo.24991427.
-
-{[}10{]} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
-Sequences}, \url{https://oeis.org}: A178721 (seven queens) and A252593
-(eight queens).
-
-{[}11{]} The mathlib Community, The Lean mathematical library, in
+{[}10{]} The mathlib Community, The Lean mathematical library, in
 \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
 Certified Programs and Proofs (CPP 2020)}, 2020, 367--381.
+
+{[}11{]} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, \url{https://oeis.org}: A000170 (\(n\) queens on the
+\(n \times n\) board), A178721 (seven queens) and A252593 (eight
+queens).
+
+{[}12{]} B. Parker, Seven nonattacking queens on an \(n \times n\)
+board: the exact generating function and a minimal recurrence of order
+197, Zenodo, 2026, doi:10.5281/zenodo.24911089.
+
+{[}13{]} B. Parker, Eight nonattacking queens on an \(n \times n\)
+board: the exact generating function and a minimal recurrence of order
+477, Zenodo, 2026, doi:10.5281/zenodo.24991427.
+
+{[}14{]} M. Simkin, The number of \(n\)-queens configurations,
+\emph{Adv. Math.} 427 (2023), 109127. arXiv:2107.13460.
 
 \normalsize
 
