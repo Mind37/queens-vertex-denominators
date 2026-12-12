@@ -1,5 +1,12 @@
 # Vertex denominators for nonattacking queens exceed the Fibonacci numbers from nine queens on
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109041.svg)](https://doi.org/10.5281/zenodo.25109041)
+
+Archived at Zenodo: [10.5281/zenodo.25109041](https://doi.org/10.5281/zenodo.25109041) always resolves to the latest
+version.
+- **Version 1.0.1** adds this DOI to the paper; the code is unchanged.
+- **Version 1.0.0** is [10.5281/zenodo.25109042](https://doi.org/10.5281/zenodo.25109042).
+
 The number of ways to place q nonattacking queens on an n × n board is a quasipolynomial in n. Chaiken, Hanusa and
 Zaslavsky ([Part IV, arXiv:1807.04741](https://arxiv.org/abs/1807.04741)) showed that its denominator is governed by
 the vertices of an inside-out polytope, constructed vertices with denominator F_q (the discrete Fibonacci spiral),

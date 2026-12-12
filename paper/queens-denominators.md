@@ -313,8 +313,7 @@ queen, then add every one or two relations) found the $10$-queen configuration, 
 configuration found the $9$-queen one. Each candidate was then checked exactly, with the strict definition of a
 vertex (fixations at $0$ or $1$, point in the cube).
 
-So the counterexamples are not spiral-like: in the $9$-queen configuration every queen lies on at least three
-relations.
+So the counterexamples are not produced by spiral-like growth, which never exceeds $F_q$ in our searches.
 
 # Open questions {#sec:open}
 
@@ -334,7 +333,7 @@ relations.
 The programs, their outputs, the Lean proofs and the source of this paper are archived at Zenodo and maintained on
 GitHub under the MIT license:
 
-- archive (the DOI resolves to the latest version): DOI to be added
+- archive (the DOI resolves to the latest version): `\url{https://doi.org/10.5281/zenodo.25109041}`{=latex}
 - repository: `\url{https://github.com/Mind37/queens-vertex-denominators}`{=latex}
 
 The check of Theorem \ref{thm:main} needs only Python 3 and runs in a second; the Lean proofs need Lean 4 and
